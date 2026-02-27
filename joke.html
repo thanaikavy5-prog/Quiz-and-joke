@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Joke Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #ff5e62;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #e64a4f;
+    }
+
+    #joke {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Random Joke Generator</h2>
+    <button onclick="getJoke()">Get Joke</button>
+    <p id="joke"></p>
+  </div>
+
+<script>
+
+function getJoke() {
+  fetch("https://official-joke-api.appspot.com/random_joke")
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("joke").innerText =
+        data.setup + " 😂 " + data.punchline;
+    })
+    .catch(error => {
+      document.getElementById("joke").innerText =
+        "Failed to load joke!";
+    });
+}
+
+</script>
+
+</body>
+</html>

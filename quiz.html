@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .option {
+      margin: 10px 0;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background-color: #4facfe;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #007bff;
+    }
+
+    #result {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-box">
+    <h2 id="question">Question Text</h2>
+
+    <div class="option">
+      <input type="radio" name="answer" value="a"> <span id="opt1"></span>
+    </div>
+    <div class="option">
+      <input type="radio" name="answer" value="b"> <span id="opt2"></span>
+    </div>
+    <div class="option">
+      <input type="radio" name="answer" value="c"> <span id="opt3"></span>
+    </div>
+    <div class="option">
+      <input type="radio" name="answer" value="d"> <span id="opt4"></span>
+    </div>
+
+    <button onclick="nextQuestion()">Next</button>
+
+    <p id="result"></p>
+  </div>
+
+<script>
+
+const quizData = [
+  {
+    question: "1. What does HTML stand for?",
+    a: "Hyper Text Markup Language",
+    b: "High Tech Modern Language",
+    c: "Hyperlinks and Text Markup Language",
+    d: "Home Tool Markup Language",
+    correct: "a"
+  },
+  {
+    question: "2. Which CSS property is used to change text color?",
+    a: "font-style",
+    b: "color",
+    c: "background-color",
+    d: "text-align",
+    correct: "b"
+  },
+  {
+    question: "3. Which symbol is used for comments in JavaScript?",
+    a: "//",
+    b: "##",
+    c: "<!-- -->",
+    d: "**",
+    correct: "a"
+  },
+  {
+    question: "4. Which method is used to fetch data from API?",
+    a: "getData()",
+    b: "fetch()",
+    c: "request()",
+    d: "load()",
+    correct: "b"
+  },
+  {
+    question: "5. Which HTML tag is used to create a link?",
+    a: "<img>",
+    b: "<link>",
+    c: "<a>",
+    d: "<href>",
+    correct: "c"
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = quizData[currentQuestion];
+
+  document.getElementById("question").innerText = q.question;
+  document.getElementById("opt1").innerText = q.a;
+  document.getElementById("opt2").innerText = q.b;
+  document.getElementById("opt3").innerText = q.c;
+  document.getElementById("opt4").innerText = q.d;
+}
+
+function nextQuestion() {
+  const selected = document.querySelector('input[name="answer"]:checked');
+
+  if (!selected) {
+    alert("Please select an answer!");
+    return;
+  }
+
+  if (selected.value === quizData[currentQuestion].correct) {
+    score++;
+  }
+
+  currentQuestion++;
+
+  if (currentQuestion < quizData.length) {
+    loadQuestion();
+    selected.checked = false;
+  } else {
+    document.querySelector(".quiz-box").innerHTML =
+      "<h2>Your Final Score: " + score + " / " + quizData.length + "</h2>";
+  }
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
